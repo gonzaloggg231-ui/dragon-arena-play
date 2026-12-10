@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {fallMotion} from './motion.js';
+import {fallMotion} from './combat-motion-v2.js';
 import {Combat} from './combat.js';
 import {createWorld} from './world.js';
 const $=id=>document.getElementById(id);const canvas=$('world');const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
@@ -41,4 +41,5 @@ if(combat.elapsed-combat.lastHit>1.7)$('combo').textContent='';if(announceTime>0
 if(ready){if(combat.state==='menu'){const hero=models[chosen],other=models[chosen==='po'?'tigress':'po'];hero.root.visible=true;other.root.visible=false;hero.root.position.set(1.9,0,1);hero.root.rotation.set(0,Math.sin(t*.2)*.12-.2,0);pose(hero,{x:1.9,y:0,face:1,hp:100,stun:0,action:'idle',age:0,walking:0},dt);hero.root.rotation.y=-.2+Math.sin(t*.25)*.1;camera.position.lerp(new THREE.Vector3(1.6,2.25,innerWidth/innerHeight<1?9.2:6.4),.035);camera.lookAt(innerWidth/innerHeight<1?.5:.1,1.12,0)}else{for(const f of combat.fighters){models[f.id].root.visible=true;pose(models[f.id],f,combat.state==='paused'?0:dt)}const mid=(combat.fighters[0].x+combat.fighters[1].x)*.5,dist=Math.abs(combat.fighters[0].x-combat.fighters[1].x);const z=innerWidth/innerHeight<1?18:Math.max(combat.state==='finishing'?10:8.4,dist*.65+6.4);camera.position.lerp(new THREE.Vector3(mid,2.65,z),.04);camera.lookAt(mid,1,0)}}
 if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-dt*.4)}flash=Math.max(0,flash-dt);world.update(t,dt,flash);for(let i=effects.length-1;i>=0;i--){const p=effects[i];p.life-=dt;p.v.y-=dt*7;p.m.position.addScaledVector(p.v,dt);p.m.material.opacity=Math.max(0,p.life/p.max);if(p.life<=0){scene.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();effects.splice(i,1)}}hud();renderer.render(scene,camera)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});window.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('error').hidden=false;$('error').textContent='El dispositivo perdió el contexto gráfico. Recarga la página para volver a jugar.'});init();frame();
+
 
