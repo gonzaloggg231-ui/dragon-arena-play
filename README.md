@@ -1,5 +1,7 @@
-# Dragon Arena — Po y Tigresa
+# Dragon Arena — Po and Tigress
 
-Versión jugable con animaciones de combate y caídas de espaldas.
+[Play Dragon Arena](https://gonzaloggg231-ui.github.io/dragon-arena-play/)
 
-Los créditos de los modelos, texturas y motor están en credits.html.
+A 3D fighting game with animated attacks, flexible combat stances and backward knockout falls. All interface text is in English.
+
+Model, texture and engine attribution is available in credits.html.
