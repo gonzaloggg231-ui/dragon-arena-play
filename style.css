@@ -4,3 +4,5 @@
 
 header .icon-button{width:42px;height:42px;padding:10px;display:inline-grid;place-items:center}header .icon-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header .icon-button circle{fill:#233530}.sound-off,.muted .sound-wave{display:none}.muted .sound-off{display:block}header .smooth{color:#9bdfd1}
 
+
+.direction-pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:5px}#touch .direction-pad button{width:52px;height:52px}.direction-pad [data-hold=forward]{grid-column:2;grid-row:1}.direction-pad [data-hold=left]{grid-column:1;grid-row:2}.direction-pad [data-hold=back]{grid-column:2;grid-row:2}.direction-pad [data-hold=right]{grid-column:3;grid-row:2}#touch .movement{flex-wrap:nowrap;align-items:flex-end;max-width:none}@media(max-width:600px){.direction-pad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px);gap:3px}#touch .direction-pad button{width:40px;height:40px}#touch .movement>button{width:42px;height:42px;font-size:11px}.actions{max-width:43%}}
