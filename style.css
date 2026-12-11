@@ -10,3 +10,5 @@ header .icon-button{width:42px;height:42px;padding:10px;display:inline-grid;plac
 /* Keep settings out of the game interface. */
 #sound,#quality,#fullscreen{display:none!important}
 
+
+#rewardSpinner{width:54px;height:54px;border:5px solid #fff3;border-top-color:#ffe19d;border-radius:50%;margin:0 auto 26px;animation:reward-spin .9s linear infinite}#modal.reward-loading h2{font-size:clamp(38px,7vw,76px)}#modal.reward-loading #back{font-size:16px;opacity:.7}@keyframes reward-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rewardSpinner{animation-duration:2s}}
